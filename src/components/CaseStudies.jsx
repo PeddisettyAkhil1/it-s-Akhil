@@ -42,7 +42,7 @@ const projects = [
         title: 'Cinematic Productions',
         year: '2023–2025',
         type: 'Film',
-        description: 'Directed short film "Nija Chitram" from script to screen. Assistant Director for "Sagipoo" (original song) and "Parichayamilla" (cover). Managed cinematography, scene blocking, and post-production.',
+        description: 'Directed short film "Nija Chitra" from script to screen. Assistant Director for "Sagipoo" (original song) and "Parichayamilla" (cover). Managed cinematography, scene blocking, and post-production.',
         tools: ['Direction', 'Cinematography', 'Video Editing', 'Post-Production'],
     },
 ];

@@ -1,83 +1,53 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const CustomCursor = () => {
-    const outerRef = useRef(null);
-    const dotRef = useRef(null);
-    const isHovering = useRef(false);
-    const rafId = useRef(null);
-    const mousePos = useRef({ x: 0, y: 0 });
+  const ringRef = useRef(null);
+  const dotRef  = useRef(null);
+  const pos     = useRef({ x: -100, y: -100 });
+  const ring    = useRef({ x: -100, y: -100 });
+  const rafRef  = useRef(null);
 
-    const updateCursor = useCallback(() => {
-        const { x, y } = mousePos.current;
-        if (outerRef.current) {
-            outerRef.current.style.transform = `translate(${x - 10}px, ${y - 10}px)`;
-        }
-        if (dotRef.current) {
-            dotRef.current.style.transform = `translate(${x - 2}px, ${y - 2}px)`;
-        }
-        rafId.current = requestAnimationFrame(updateCursor);
-    }, []);
+  useEffect(() => {
+    const move = (e) => {
+      pos.current = { x: e.clientX, y: e.clientY };
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate(${e.clientX - 2}px, ${e.clientY - 2}px)`;
+      }
+    };
 
-    useEffect(() => {
-        const onMouseMove = (e) => {
-            mousePos.current = { x: e.clientX, y: e.clientY };
-        };
+    const lerp = (a, b, t) => a + (b - a) * t;
 
-        const onMouseOver = (e) => {
-            const t = e.target;
-            const hovering =
-                t.tagName === 'BUTTON' ||
-                t.tagName === 'A' ||
-                t.tagName === 'INPUT' ||
-                t.tagName === 'TEXTAREA' ||
-                t.closest('.interactive') ||
-                t.closest('button') ||
-                t.closest('a');
+    const animate = () => {
+      ring.current.x = lerp(ring.current.x, pos.current.x, 0.12);
+      ring.current.y = lerp(ring.current.y, pos.current.y, 0.12);
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate(${ring.current.x - 11}px, ${ring.current.y - 11}px)`;
+      }
+      rafRef.current = requestAnimationFrame(animate);
+    };
 
-            if (hovering && !isHovering.current) {
-                isHovering.current = true;
-                outerRef.current?.classList.add('cursor-hover');
-                dotRef.current?.classList.add('cursor-dot-hover');
-            } else if (!hovering && isHovering.current) {
-                isHovering.current = false;
-                outerRef.current?.classList.remove('cursor-hover');
-                dotRef.current?.classList.remove('cursor-dot-hover');
-            }
-        };
+    const onEnter = () => ringRef.current?.classList.add('cursor-hover');
+    const onLeave = () => ringRef.current?.classList.remove('cursor-hover');
 
-        const onMouseDown = () => outerRef.current?.classList.add('cursor-click');
-        const onMouseUp = () => outerRef.current?.classList.remove('cursor-click');
+    document.addEventListener('mousemove', move);
+    document.querySelectorAll('.interactive, a, button, input, textarea').forEach(el => {
+      el.addEventListener('mouseenter', onEnter);
+      el.addEventListener('mouseleave', onLeave);
+    });
+    rafRef.current = requestAnimationFrame(animate);
 
-        window.addEventListener('mousemove', onMouseMove, { passive: true });
-        window.addEventListener('mouseover', onMouseOver, { passive: true });
-        window.addEventListener('mousedown', onMouseDown);
-        window.addEventListener('mouseup', onMouseUp);
+    return () => {
+      document.removeEventListener('mousemove', move);
+      cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
-        rafId.current = requestAnimationFrame(updateCursor);
-
-        return () => {
-            window.removeEventListener('mousemove', onMouseMove);
-            window.removeEventListener('mouseover', onMouseOver);
-            window.removeEventListener('mousedown', onMouseDown);
-            window.removeEventListener('mouseup', onMouseUp);
-            cancelAnimationFrame(rafId.current);
-        };
-    }, [updateCursor]);
-
-    return (
-        <>
-            {/* Outer ring */}
-            <div
-                ref={outerRef}
-                className="cursor-ring"
-            />
-            {/* Center dot */}
-            <div
-                ref={dotRef}
-                className="cursor-dot"
-            />
-        </>
-    );
+  return (
+    <>
+      <div ref={ringRef} className="cursor-ring" />
+      <div ref={dotRef}  className="cursor-dot"  />
+    </>
+  );
 };
 
 export default CustomCursor;

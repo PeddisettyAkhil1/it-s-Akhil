@@ -1,132 +1,162 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+const skills = [
+  {
+    label: 'GAME ENGINES & CODE',
+    items: ['Unity (C#)', 'Unreal Engine (C++)', 'C / C++', 'HLSL / Shaders'],
+    delay: 0,
+  },
+  {
+    label: 'DESIGN TOOLS',
+    items: ['Figma (Prototyping)', 'Wireframing & User Flows', 'Canva', 'UX Research'],
+    delay: 0.1,
+  },
+  {
+    label: 'DEVELOPMENT',
+    items: ['React.js', 'JavaScript', 'HTML / CSS', 'Python / SQL'],
+    delay: 0.2,
+  },
+];
+
+const stagger = {
+  animate: { transition: { staggerChildren: 0.08 } },
+};
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
+
 const About = () => {
-    const skills = [
-        {
-            category: "GAME ENGINES & CODE",
-            items: ["Unity (C#)", "Unreal Engine (C++)", "C / C++", "HLSL / Shaders"]
-        },
-        {
-            category: "DESIGN TOOLS",
-            items: ["Figma (Prototyping)", "Wireframing & User Flows", "Canva", "UX Research"]
-        },
-        {
-            category: "DEVELOPMENT",
-            items: ["React.js", "JavaScript", "HTML / CSS", "Python / SQL"]
-        }
-    ];
+  return (
+    <section className="scroll-section pt-20 md:pt-28">
+      <div className="max-w-6xl mx-auto px-4 md:px-8">
 
-    return (
-        <section id="about" className="relative h-screen pt-20 pb-8 flex flex-col justify-center items-center overflow-hidden">
-            <div className="container relative z-10 w-full max-w-6xl mx-auto">
+        {/* Header */}
+        <motion.div
+          className="flex items-center gap-4 mb-16"
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <span className="accent-line" />
+          <span className="section-label" style={{ color: '#8A2BE2', letterSpacing: '0.35em' }}>About Me</span>
+        </motion.div>
 
-                {/* Module Header */}
-                <motion.div
-                    className="mb-6 flex items-center gap-4"
-                    initial={{ opacity: 0, x: -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                >
-                    <div className="h-[2px] w-12 bg-[#FF007F]"></div>
-                    <h2 className="text-sm tracking-[0.3em] uppercase text-[#FF007F] font-bold">About Me</h2>
-                </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
 
-                {/* Main Content */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Bio card */}
+          <motion.div
+            className="glass-card p-8 relative overflow-hidden float-slow"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* Corner accent */}
+            <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-[#8A2BE2]/50" />
+            <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-[#8A2BE2]/50" />
 
-                    {/* Bio Panel */}
-                    <motion.div
-                        className="glass-panel bg-[#0D1117]/80 p-5 md:p-6 relative overflow-hidden rounded-xl border border-white/5"
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-[#00E5FF]/10 to-transparent blur-3xl rounded-full translate-x-1/2 -translate-y-1/2"></div>
+            <h2
+              className="display-heading mb-6"
+              style={{ fontSize: '2.2rem', letterSpacing: '0.08em', lineHeight: 1.2 }}
+            >
+              Merging{' '}
+              <span style={{ color: '#8A2BE2', textShadow: '0 0 30px rgba(138,43,226,0.5)' }}>
+                design systems
+              </span>{' '}
+              with cinematic storytelling.
+            </h2>
 
-                        {/* Role badge */}
-                        <div className="flex items-center gap-2 mb-4 text-[10px] font-mono text-[#00E5FF] tracking-widest uppercase">
-                            <div className="w-1.5 h-1.5 bg-[#00E5FF] rounded-full animate-pulse"></div>
-                            Game Developer • UX/UI Designer • Video Editor
-                        </div>
-
-                        <h3 className="text-2xl md:text-3xl font-bold mb-4 leading-tight">
-                            Merging <span className="text-[#00E5FF] drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]">clean design systems</span> with high-end cinematic storytelling.
-                        </h3>
-
-                        <div className="space-y-2 text-sm text-white/70 font-light leading-relaxed border-l-2 border-[#FF007F]/50 pl-5">
-                            <p>
-                                Innovative creator specializing in the intersection of technical development and user-centered design. Proficient in <strong className="text-white/90">Unity</strong> and <strong className="text-white/90">Unreal Engine</strong>, with a strong focus on crafting intuitive interfaces in Figma and engaging cinematic content through video editing.
-                            </p>
-                            <p>
-                                B.Tech in Computer Science at <strong className="text-white/90">KL University</strong>, Vijayawada — <strong className="text-white/90">CGPA: 8.65/10.0</strong>
-                            </p>
-                            <p>
-                                Dedicated to delivering immersive digital products by merging design, code, and <span className="text-white/90 uppercase text-xs tracking-wide font-semibold">cinematic storytelling</span>.
-                            </p>
-                        </div>
-
-                        {/* Tools used */}
-                        <div className="mt-4 flex flex-wrap gap-2">
-                            {["Unity", "Unreal Engine", "Figma", "React.js", "C#", "C++", "Python", "JavaScript"].map((tool) => (
-                                <span key={tool} className="px-3 py-1 text-[10px] font-mono tracking-wider border border-white/10 text-white/50 rounded-full bg-white/5 hover:text-[#00E5FF] hover:border-[#00E5FF]/30 transition-colors">
-                                    {tool}
-                                </span>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    {/* Skills + Experience */}
-                    <motion.div
-                        className="flex flex-col gap-3"
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                    >
-                        {skills.map((group, gi) => (
-                            <div
-                                key={gi}
-                                className="glass-panel bg-[#0D1117]/80 p-4 pt-5 rounded-xl border border-white/5 relative overflow-visible group hover:border-[#00E5FF]/20 transition-colors"
-                            >
-                                <div className="absolute -top-2.5 left-4 bg-[#0B0B0C] px-2 text-[9px] font-mono text-[#FF007F] tracking-[0.2em] z-10">{group.category}</div>
-                                <div className="grid grid-cols-2 gap-2 mt-1">
-                                    {group.items.map((item, ii) => (
-                                        <div key={ii} className="flex items-center gap-2 text-xs text-white/60 font-mono">
-                                            <div className="w-1 h-1 bg-[#00E5FF] rounded-full flex-shrink-0"></div>
-                                            {item}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-
-                        {/* Creative Leadership */}
-                        <div className="glass-panel bg-[#0D1117]/80 p-4 pt-5 rounded-xl border border-white/5 relative overflow-visible">
-                            <div className="absolute -top-2.5 left-4 bg-[#0B0B0C] px-2 text-[9px] font-mono text-[#FF007F] tracking-[0.2em] z-10">CREATIVE LEADERSHIP</div>
-                            <div className="space-y-1.5 mt-1">
-                                <div className="flex items-center gap-2 text-xs text-white/60 font-mono">
-                                    <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
-                                    Director — Short Film "Nija Chitram"
-                                </div>
-                                <div className="flex items-center gap-2 text-xs text-white/60 font-mono">
-                                    <div className="w-1 h-1 bg-purple-400 rounded-full"></div>
-                                    AD — Song "Sagipoo" & Cover "Parichayamilla"
-                                </div>
-                                <div className="flex items-center gap-2 text-xs text-white/60 font-mono">
-                                    <div className="w-1 h-1 bg-green-400 rounded-full"></div>
-                                    Full-Stack Dev — 2 Hackathon Competitions
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                </div>
+            <div className="space-y-4 text-sm text-white/55 font-light leading-relaxed border-l border-[#8A2BE2]/30 pl-5">
+              <p>
+                Innovative creator specializing in the intersection of technical development and
+                user-centered design. Proficient in{' '}
+                <strong className="text-white/85">Unity</strong> and{' '}
+                <strong className="text-white/85">Unreal Engine</strong>, with a strong focus on
+                crafting intuitive interfaces and engaging cinematic content.
+              </p>
+              <p>
+                B.Tech in Computer Science at{' '}
+                <strong className="text-white/85">KL University</strong>, Vijayawada —{' '}
+                <strong className="text-white/85">CGPA: 8.65 / 10.0</strong>
+              </p>
+              <p>
+                Founder of{' '}
+                <span className="text-[#8A2BE2] font-semibold uppercase text-xs tracking-wider">
+                  Three Arts Creations
+                </span>
+                {' '}and Director of the short film{' '}
+                <em className="text-white/75 not-italic font-semibold">"Nija Chitra"</em>.
+              </p>
             </div>
-        </section>
-    );
+
+            {/* Tool chips */}
+            <div className="flex flex-wrap gap-2 mt-6">
+              {['Unity', 'Unreal Engine', 'Figma', 'React.js', 'C#', 'C++', 'Python', 'JavaScript'].map(t => (
+                <span key={t} className="chip interactive">{t}</span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Skills */}
+          <motion.div
+            className="flex flex-col gap-4"
+            variants={stagger}
+            initial="initial"
+            animate="animate"
+          >
+            {skills.map((group, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                className="glass-card p-6 relative group"
+                style={{ animationDelay: `${group.delay}s` }}
+              >
+                <div
+                  className="absolute -top-3 left-5 px-2 text-[9px] tracking-[0.25em] uppercase font-bold"
+                  style={{ fontFamily: 'Montserrat, sans-serif', color: '#8A2BE2', background: '#000', letterSpacing: '0.2em' }}
+                >
+                  {group.label}
+                </div>
+                <div className="grid grid-cols-2 gap-y-2 gap-x-4 mt-2">
+                  {group.items.map((item, j) => (
+                    <div key={j} className="flex items-center gap-2 text-xs text-white/50">
+                      <div className="w-1 h-1 rounded-full bg-[#8A2BE2] flex-shrink-0" />
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+
+            {/* Creative Leadership */}
+            <motion.div variants={fadeUp} className="glass-card p-6 relative">
+              <div
+                className="absolute -top-3 left-5 px-2 text-[9px] tracking-[0.25em] uppercase font-bold"
+                style={{ fontFamily: 'Montserrat, sans-serif', color: '#8A2BE2', background: '#000' }}
+              >
+                CREATIVE LEADERSHIP
+              </div>
+              <div className="space-y-2 mt-2">
+                {[
+                  'Director — Short Film "Nija Chitra"',
+                  'AD — Song "Sagipoo" & Cover "Parichayamilla"',
+                  'Full-Stack Dev — 2 Hackathon Competitions',
+                  'Founder — Three Arts Creations',
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2 text-xs text-white/50">
+                    <div className="w-1 h-1 rounded-full bg-white/30 flex-shrink-0" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default About;
